@@ -5,7 +5,7 @@
 ###########################################################
 
 
-CMAKE_MINIMUM_REQUIRED(VERSION 2.8)
+CMAKE_MINIMUM_REQUIRED(VERSION 3.5)
 
 if(COMMAND cmake_policy)
    cmake_policy(SET CMP0003 NEW)
@@ -13,6 +13,9 @@ endif(COMMAND cmake_policy)
 
 set(PROJECTNAME GUIMOOS)
 project(${PROJECTNAME})
+
+option(MOOSTOOLSUI_BUILD_MACOS_BUNDLES
+  "Build graphical tools as macOS application bundles" ON)
 
 if(NOT DEFINED CMAKE_RUNTIME_OUTPUT_DIRECTORY)
   set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/bin)
@@ -59,5 +62,4 @@ ENDIF("${CMAKE_SYSTEM_PROCESSOR}" STREQUAL "x86_64")
 
 
 add_subdirectory(Tools)
-
 
